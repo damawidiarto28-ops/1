@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catatan Barang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styloe.css">
+</head>
+<body>
+  <div class="latar" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <nav class="sidebar kaca">
+      <div class="brand">Catatan Barang</div>
+      <button type="button" class="nav-item aktif" data-halaman="catatan">Catatan</button>
+      <button type="button" class="nav-item" data-halaman="rata">Rata-rata Barang</button>
+    </nav>
+
+    <main>
+      <p id="peringatan" class="peringatan" hidden>Data tidak bisa disimpan di browser ini, jadi akan hilang saat halaman ditutup.</p>
+
+      <!-- HALAMAN CATATAN -->
+      <section id="halaman-catatan">
+        <header>
+          <h1>Catatan Barang</h1>
+          <p>Catat barang masuk/keluar. Isi <b>Jumlah</b> dan <b>Harga</b>. Total dihitung otomatis.</p>
+        </header>
+
+        <section class="ringkas">
+          <article class="kaca"><span>Total debit (masuk)</span><strong id="t-debit">Rp0</strong></article>
+          <article class="kaca"><span>Total kredit (keluar)</span><strong id="t-kredit">Rp0</strong></article>
+          <article class="kaca besar" id="k-saldo"><span>Saldo akhir</span><strong id="t-saldo">Rp0</strong></article>
+        </section>
+
+        <section class="kaca buku">
+          <div class="atas">
+            <label class="awal">Saldo awal (Rp)
+              <input id="awal" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+            </label>
+            <div class="tombol">
+              <button type="button" id="tambah" class="utama">+ Tambah baris</button>
+              <button type="button" id="kosong" class="tipis">Kosongkan semua</button>
+            </div>
+          </div>
+
+          <div class="gulung">
+            <table>
+              <thead>
+                <tr>
+                  <th class="c-no">#</th>
+                  <th class="c-tgl">Tgl</th>
+                  <th class="c-ket">Nama Barang</th>
+                  <th class="c-uang c-jumlah">Jumlah</th>
+                  <th class="c-uang c-harga">Harga</th>
+                  <th class="c-uang">Total</th>
+                  <th class="c-uang">Debit</th>
+                  <th class="c-uang">Kredit</th>
+                  <th class="c-uang">Saldo</th>
+                  <th class="c-hapus"><span class="sr">Hapus</span></th>
+                </tr>
+              </thead>
+              <tbody id="isi"></tbody>
+            </table>
+          </div>
+          <p class="kecil">Tips: tekan Enter di kolom terakhir untuk menambah baris baru. Data tersimpan otomatis.</p>
+        </section>
+      </section>
+
+      <!-- HALAMAN RATA-RATA -->
+      <section id="halaman-rata" hidden>
+        <header>
+          <h1>Rata-rata Barang</h1>
+          <p>Ringkasan per barang. Nama yang mirip digabung otomatis.</p>
+        </header>
+
+        <section class="kaca buku">
+          <div class="gulung">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Barang</th>
+                  <th class="c-uang">Total Qty</th>
+                  <th class="c-uang">Rata-rata Harga</th>
+                  <th class="c-uang">Total Nilai</th>
+                  <th class="c-uang">Stok (perkiraan)</th>
+                </tr>
+              </thead>
+              <tbody id="isi-rata"></tbody>
+            </table>
+          </div>
+          <p class="kecil">Stok dihitung dari Jumlah (positif = masuk). Nama yang mirip digabung otomatis.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
